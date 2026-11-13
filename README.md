@@ -30,6 +30,8 @@ Versions verified on November 12, 2026:
 | Docker Compose | Isolated application and database services with persistent named volumes |
 | PHPUnit | 12.5.43; service and Livewire feature tests with synthetic CMS responses |
 
+`composer.json` declares allowed version ranges, while `composer.lock` records the exact versions installed by `composer install`. For example, Laravel's `^13.17` constraint allows versions from 13.17.0 up to, but excluding, 14.0.0; this project's lock file selects **13.42.0**, which is also the verified installed version. Running `composer update` can change the locked versions within those ranges.
+
 MySQL now uses calendar version numbers; 26.10.0 is newer than the 9.x releases. See the [MySQL release notes](https://dev.mysql.com/doc/relnotes/mysql/26.10/en/), [Laravel release documentation](https://laravel.com/framework/docs/13.x/releases), and [Livewire documentation](https://livewire.laravel.com/docs/4.x/installation).
 
 The Laravel scaffold's Vite/Tailwind files are retained but are not used by this application. **Node.js, npm, a Vite server, and an asset build are not required.** The active stylesheet is `public/css/app.css`, and Livewire serves its own JavaScript. Likewise, retained `User` and factory files do not enable account functionality.
