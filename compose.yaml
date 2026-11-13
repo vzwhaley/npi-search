@@ -1,0 +1,41 @@
+name: npi-registry
+
+services:
+  app:
+    build: .
+    env_file: .env
+    environment:
+      # Containers use the internal MySQL address, independent of the host port.
+      DB_HOST: mysql
+      DB_PORT: 3306
+    ports:
+      - "127.0.0.1:${APP_PORT:-8088}:8000"
+    volumes:
+      - app_storage:/var/www/html/storage
+    depends_on:
+      mysql:
+        condition: service_healthy
+
+  mysql:
+    # Current stable Innovation release, verified against Oracle release notes.
+    image: mysql:26.10.0
+    environment:
+      MYSQL_DATABASE: ${DB_DATABASE:-npi}
+      MYSQL_USER: ${DB_USERNAME:-npi}
+      MYSQL_PASSWORD: ${DB_PASSWORD:-npi_local_password}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-npi_local_root_password}
+    ports:
+      - "127.0.0.1:${MYSQL_PORT:-3307}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=$$MYSQL_PASSWORD mysql --protocol=TCP -h 127.0.0.1 -u $$MYSQL_USER -D $$MYSQL_DATABASE -e 'SELECT 1' >/dev/null 2>&1"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+      start_period: 30s
+
+# Named volumes persist data across container restarts. Do not remove them casually.
+volumes:
+  mysql_data:
+  app_storage:
