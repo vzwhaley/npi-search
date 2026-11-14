@@ -373,3 +373,16 @@ Manual acceptance checks:
 The bundled PHP development server and local example passwords are intended for local development. Production hosting should use a supported PHP application server/reverse proxy with document root `public/`, HTTPS, `APP_DEBUG=false`, private database access, securely managed secrets, and persistent writable `storage` / `bootstrap/cache`. Configure trusted proxies if the application is placed behind a load balancer so IP-based rate limiting identifies clients correctly. No deployment, commits, or pushes are performed by this setup.
 
 Official API references: [NPI Registry API documentation](https://npiregistry.cms.hhs.gov/api-page) and [NPI Registry](https://npiregistry.cms.hhs.gov/).
+
+
+## Screenshots
+
+![Initial provider search screen](docs/screenshots/npi_01.png)
+
+![Provider search results](docs/screenshots/npi_02.png)
+
+![Search results pagination](docs/screenshots/npi_03.png)
+
+![Provider details and contact information](docs/screenshots/npi_04.png)
+
+![Provider addresses, taxonomies, and licenses](docs/screenshots/npi_05.png)
